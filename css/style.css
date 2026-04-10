@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+:root {
+  --bg: #232526;
+  --bg-dark: #1a1c1e;
+  --bg-lcd: #0a1800;
+  --lcd-text: #7cf05e;
+  --lcd-dim: #2a4a1a;
+  --border-light: #555;
+  --border-dark: #111;
+  --btn-bg: #383a3c;
+  --btn-text: #c8c8c8;
+  --btn-hover: #484a4c;
+  --btn-active: #282a2c;
+  --accent: #4a7c3f;
+  --accent-bright: #7cf05e;
+  --track-bg: #1a1c1e;
+  --track-alt: #1e2022;
+  --track-selected: #2a3c2a;
+  --track-text: #a8b0a8;
+  --track-text-dim: #606860;
+  --progress-bg: #0a1800;
+  --progress-fill: #4a9c3f;
+  --status-text: #7cf05e;
+  --title-bg: #1e2022;
+}
+
+html, body {
+  width: 320px;
+  height: 496px;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 14px;
+  color: var(--btn-text);
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.7);
+}
+
+/* ── Title Bar ─────────────────────────────────────────────── */
+#title-bar {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  background: linear-gradient(180deg, #2e3032 0%, #1e2022 100%);
+  border-bottom: 1px solid var(--border-dark);
+  -webkit-app-region: drag;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+#title-bar .logo {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--accent-bright);
+  font-family: 'VT323', monospace;
+  text-shadow: 0 0 8px rgba(124, 240, 94, 0.5);
+  flex: 1;
+}
+
+#title-bar .win-btns {
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+#title-bar .win-btns button {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 0;
+  padding: 0;
+  transition: opacity 0.1s;
+}
+
+#title-bar .win-btns button:hover { opacity: 0.8; }
+
+#btn-close  { background: #e05050; }
+#btn-min    { background: #e0c050; }
+
+/* ── LCD Display ────────────────────────────────────────────── */
+#lcd {
+  margin: 6px 6px 0;
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-dark);
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.8), 0 0 2px var(--accent);
+  padding: 5px 8px;
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  height: 62px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.lcd-row {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.35;
+}
+
+.lcd-label {
+  color: var(--lcd-dim);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.lcd-value {
+  color: var(--lcd-text);
+  font-size: 15px;
+  letter-spacing: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lcd-value.glow {
+  text-shadow: 0 0 6px rgba(124, 240, 94, 0.7);
+}
+
+/* ── Section divider ────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  margin: 5px 6px;
+  background: linear-gradient(90deg, transparent, var(--border-light) 20%, var(--border-light) 80%, transparent);
+  flex-shrink: 0;
+}
+
+/* ── Track List ─────────────────────────────────────────────── */
+#track-list-container {
+  flex: 1;
+  margin: 0 6px;
+  background: var(--track-bg);
+  border: 1px solid var(--border-dark);
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+#track-list-container::-webkit-scrollbar {
+  width: 8px;
+  background: var(--bg-dark);
+}
+#track-list-container::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 2px;
+}
+
+#track-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#track-list thead tr {
+  background: var(--bg-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+#track-list thead th {
+  padding: 3px 6px;
+  font-family: 'VT323', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--track-text-dim);
+  text-align: left;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+#track-list thead th:last-child { text-align: right; }
+
+#track-list tbody tr {
+  border-bottom: 1px solid rgba(0,0,0,0.3);
+  transition: background 0.1s;
+}
+
+#track-list tbody tr:nth-child(even) { background: var(--track-alt); }
+#track-list tbody tr:hover { background: #282c28; }
+#track-list tbody tr.selected { background: var(--track-selected); }
+#track-list tbody tr.error td { color: #e05050; }
+
+#track-list tbody td {
+  padding: 3px 6px;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--track-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#track-list tbody td:first-child {
+  color: var(--track-text-dim);
+  font-size: 12px;
+  width: 24px;
+  text-align: right;
+  padding-right: 8px;
+}
+
+#track-list tbody td:last-child {
+  text-align: right;
+  color: var(--lcd-dim);
+  font-size: 12px;
+  width: 42px;
+}
+
+#track-list tbody td.status-cell {
+  width: 16px;
+  text-align: center;
+  color: var(--accent-bright);
+  padding: 3px 2px;
+}
+
+.empty-list-msg {
+  padding: 16px;
+  text-align: center;
+  color: var(--track-text-dim);
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* ── Progress Area ──────────────────────────────────────────── */
+#progress-area {
+  margin: 5px 6px 0;
+  flex-shrink: 0;
+}
+
+#progress-bar-track {
+  height: 8px;
+  background: var(--progress-bg);
+  border: 1px solid var(--border-dark);
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.8);
+  overflow: hidden;
+}
+
+#progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--progress-fill), var(--accent-bright));
+  box-shadow: 0 0 4px rgba(124, 240, 94, 0.5);
+  transition: width 0.2s linear;
+}
+
+#status-line {
+  margin-top: 3px;
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  color: var(--status-text);
+  letter-spacing: 1px;
+  height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Control Buttons ────────────────────────────────────────── */
+#controls {
+  display: flex;
+  gap: 4px;
+  margin: 5px 6px 6px;
+  flex-shrink: 0;
+}
+
+.ctrl-btn {
+  flex: 1;
+  padding: 5px 0;
+  background: linear-gradient(180deg, var(--btn-hover) 0%, var(--btn-bg) 60%, var(--btn-active) 100%);
+  border: 1px solid var(--border-light);
+  border-bottom-color: var(--border-dark);
+  border-right-color: var(--border-dark);
+  color: var(--btn-text);
+  font-family: 'VT323', monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.1s, transform 0.05s;
+  outline: none;
+}
+
+.ctrl-btn:hover {
+  background: linear-gradient(180deg, #585a5c 0%, var(--btn-hover) 60%, #383a3c 100%);
+  color: #fff;
+}
+
+.ctrl-btn:active {
+  background: linear-gradient(180deg, var(--btn-active) 0%, var(--btn-bg) 100%);
+  transform: translateY(1px);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ctrl-btn.active {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+  box-shadow: 0 0 4px rgba(74, 124, 63, 0.5);
+}
+
+/* Hidden folder input */
+#folder-input {
+  display: none;
+}
+
+/* Layout */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Scrollable track list takes remaining space */
+#track-list-container {
+  flex: 1;
+}

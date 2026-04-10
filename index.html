@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINIDISCO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title Bar -->
+  <div id="title-bar">
+    <span class="logo">■ MINIDISCO</span>
+    <div class="win-btns">
+      <button id="btn-min"   title="Minimize">_</button>
+      <button id="btn-close" title="Close">×</button>
+    </div>
+  </div>
+
+  <!-- LCD Display -->
+  <div id="lcd">
+    <div class="lcd-row">
+      <span class="lcd-label">DEVICE</span>
+      <span class="lcd-value glow" id="lcd-device">NOT CONNECTED</span>
+    </div>
+    <div class="lcd-row">
+      <span class="lcd-label">DISC</span>
+      <span class="lcd-value" id="lcd-disc">--</span>
+    </div>
+    <div class="lcd-row">
+      <span class="lcd-label">TRACKS</span>
+      <span class="lcd-value" id="lcd-tracks">-</span>
+      <span class="lcd-label" style="margin-left:12px">LEFT</span>
+      <span class="lcd-value" id="lcd-left">--%</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Track List -->
+  <div id="track-list-container">
+    <table id="track-list">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th></th>
+          <th>TITLE</th>
+          <th>DUR</th>
+        </tr>
+      </thead>
+      <tbody id="track-body">
+        <tr>
+          <td colspan="4" class="empty-list-msg">SELECT A FOLDER TO LOAD TRACKS</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Progress Area -->
+  <div id="progress-area">
+    <div id="progress-bar-track">
+      <div id="progress-bar-fill"></div>
+    </div>
+    <div id="status-line">READY</div>
+  </div>
+
+  <!-- Controls -->
+  <div id="controls">
+    <button class="ctrl-btn" id="btn-folder">FOLDER</button>
+    <button class="ctrl-btn" id="btn-connect">CONNECT</button>
+    <button class="ctrl-btn" id="btn-transfer" disabled>SEND</button>
+  </div>
+
+  <!-- Hidden directory picker (nw.js specific) -->
+  <input type="file" id="folder-input" nwdirectory multiple>
+
+</div>
+
+<script>
+  // In nw.js the renderer has full Node.js access via require().
+  // We load our app module here after the DOM is ready.
+  require('./src/app.js');
+</script>
+</body>
+</html>
