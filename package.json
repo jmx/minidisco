@@ -1,0 +1,27 @@
+{
+  "name": "minidisco",
+  "version": "1.0.0",
+  "description": "Media and download manager for the retro minidisc format",
+  "main": "index.html",
+  "window": {
+    "title": "MINIDISCO",
+    "width": 320,
+    "height": 496,
+    "frame": false,
+    "resizable": false,
+    "position": "center",
+    "icon": "css/icon.png"
+  },
+  "chromium-args": "--enable-features=WebUSBDeviceDetect",
+  "scripts": {
+    "start": "nw .",
+    "build": "nw-builder --glob false --flavor sdk -p linux64,win64,osx64 ."
+  },
+  "dependencies": {
+    "netmd-js": "^4.4.1"
+  },
+  "devDependencies": {
+    "nw": "0.110.1-sdk",
+    "nw-builder": "^4.0.0"
+  }
+}
